@@ -1,0 +1,243 @@
+
+
+<!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#090d16">
+
+<title>StockCheck</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#090d16;color:#f5f7fb;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+
+header{padding:25px 20px 15px;display:flex;justify-content:space-between;align-items:center}
+
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+
+.logo span{color:#36d99a}
+
+main{padding:10px 18px 100px;max-width:650px;margin:auto}
+
+h2{font-size:22px;margin:22px 0 12px}
+
+.muted{color:#8994a8;font-size:13px}
+
+.card{background:#141c2b;border:1px solid #253149;border-radius:17px;padding:17px;margin:12px 0}
+
+.market{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #273147}
+
+.market:last-child{border:0}
+
+.green{color:#36d99a}
+
+.red{color:#ff737d}
+
+input{width:100%;padding:15px;background:#141c2b;color:white;border:1px solid #34415b;border-radius:12px;font-size:16px;margin:10px 0}
+
+button{background:#36d99a;color:#06130e;border:0;border-radius:11px;padding:13px 17px;font-weight:700;font-size:15px}
+
+.stock{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #273147}
+
+.stock:last-child{border:0}
+
+nav{position:fixed;bottom:0;left:0;right:0;background:#111827;border-top:1px solid #29334a;display:flex;justify-content:space-around;padding:14px 5px calc(14px + env(safe-area-inset-bottom))}
+
+nav button{background:transparent;color:#aab5c8;padding:8px;font-size:12px}
+
+nav button.active{color:#36d99a}
+
+.page{display:none}.page.active{display:block}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Stock<span>Check</span></div>
+
+<div class="muted">MARKET OVERVIEW</div>
+
+</header>
+
+<main>
+
+<section id="home" class="page active">
+
+<div class="card">
+
+<div class="muted">DEIN MARKTÜBERBLICK</div>
+
+<h2>Die Märkte im Blick.</h2>
+
+<p class="muted">Analysiere Aktien. Vergleiche Kennzahlen. Behalte deine Favoriten im Auge.</p>
+
+</div>
+
+<h2>Marktindizes</h2>
+
+<div class="card">
+
+<div class="market"><span>DAX</span><strong>23.450,00 <span class="green">+0,8%</span></strong></div>
+
+<div class="market"><span>S&P 500</span><strong>6.850,00 <span class="green">+0,5%</span></strong></div>
+
+<div class="market"><span>NASDAQ</span><strong>23.100,00 <span class="red">−0,2%</span></strong></div>
+
+<div class="market"><span>FTSE 100</span><strong>9.600,00 <span class="green">+0,3%</span></strong></div>
+
+</div>
+
+<h2>Beliebte Aktien</h2>
+
+<div class="card">
+
+<div class="stock"><span>Apple</span><strong>AAPL</strong></div>
+
+<div class="stock"><span>Microsoft</span><strong>MSFT</strong></div>
+
+<div class="stock"><span>NVIDIA</span><strong>NVDA</strong></div>
+
+<div class="stock"><span>Amazon</span><strong>AMZN</strong></div>
+
+</div>
+
+<p class="muted">Demo-Daten – keine aktuellen Börsenkurse.</p>
+
+</section>
+
+<section id="analyse" class="page">
+
+<h2>Aktienanalyse</h2>
+
+<p class="muted">Suche eine Aktie zur Analyse.</p>
+
+<input id="search" placeholder="z. B. Apple, Microsoft, SAP">
+
+<button onclick="analyse()">Aktie suchen</button>
+
+<div id="result" class="card">Gib einen Aktiennamen ein.</div>
+
+</section>
+
+<section id="watchlist" class="page">
+
+<h2>Deine Watchlist</h2>
+
+<div class="card" id="watch">Noch keine Aktien gespeichert.</div>
+
+</section>
+
+<section id="markets" class="page">
+
+<h2>Internationale Märkte</h2>
+
+<div class="card">
+
+<div class="market"><span>Deutschland</span><strong>DAX</strong></div>
+
+<div class="market"><span>USA</span><strong>NYSE / NASDAQ</strong></div>
+
+<div class="market"><span>Japan</span><strong>Nikkei 225</strong></div>
+
+<div class="market"><span>Großbritannien</span><strong>FTSE 100</strong></div>
+
+<div class="market"><span>Frankreich</span><strong>CAC 40</strong></div>
+
+</div>
+
+</section>
+
+<section id="profil" class="page">
+
+<h2>Profil</h2>
+
+<div class="card">
+
+<h3>StockCheck</h3>
+
+<p class="muted">Dein kostenloser Überblick über die Aktienmärkte.</p>
+
+<p class="muted">Version 1.0 – Prototyp</p>
+
+</div>
+
+</section>
+
+</main>
+
+<nav>
+
+<button class="active" onclick="show('home',this)">⌂<br>Start</button>
+
+<button onclick="show('analyse',this)">⌕<br>Analyse</button>
+
+<button onclick="show('watchlist',this)">☆<br>Watchlist</button>
+
+<button onclick="show('markets',this)">▥<br>Märkte</button>
+
+<button onclick="show('profil',this)">◎<br>Profil</button>
+
+</nav>
+
+<script>
+
+function show(id,btn){
+
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+document.getElementById(id).classList.add('active');
+
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+
+btn.classList.add('active');
+
+}
+
+function analyse(){
+
+let q=document.getElementById('search').value.trim();
+
+if(!q)return;
+
+document.getElementById('result').innerHTML='<h3>'+q.replace(/[<>&"]/g,'')+'</h3><p class="muted">Beispielanalyse – noch keine Live-Daten verfügbar.</p><p>KGV: –</p><p>KBV: –</p><p>Umsatzwachstum: –</p><p>Gewinnwachstum: –</p><p>Eigenkapitalrendite: –</p><button onclick="save(\''+q.replace(/['\\]/g,'')+'\')">Zur Watchlist hinzufügen ☆</button>';
+
+}
+
+function save(q){
+
+let a=JSON.parse(localStorage.getItem('stocks')||'[]');
+
+if(!a.includes(q))a.push(q);
+
+localStorage.setItem('stocks',JSON.stringify(a));render();
+
+}
+
+function render(){
+
+let a=JSON.parse(localStorage.getItem('stocks')||'[]');
+
+document.getElementById('watch').innerHTML=a.length?a.map(x=>'<div class="stock">'+x+'</div>').join(''):'Noch keine Aktien gespeichert.';
+
+}
+
+render();
+
+</script>
+
+</body>
+
+</html>
